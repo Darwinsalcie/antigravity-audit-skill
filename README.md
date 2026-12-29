@@ -2,7 +2,7 @@
 
 A minimal, global security setup for **Google Antigravity** that audits third-party AI agent skills using an isolated read-only subagent, signs approved skills locally with **SHA-256**, and prompts for confirmation before reading any unsigned or modified skill.
 
-- **Visual documentation (English / Español, light & dark mode):** open [`index.html`](./index.html) in your browser.
+- **Visual documentation (English / Español, light & dark mode):** open [`documentacion/index.html`](./documentacion/index.html) in your browser.
 - **Zero external dependencies:** Python 3 standard library only.
 - **Prompt-injection isolation:** auditing runs inside the built-in read-only `research` subagent.
 

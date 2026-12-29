@@ -558,6 +558,30 @@
       color: var(--text);
     }
 
+    /* At-a-glance flow diagram */
+    .diagram-card {
+      margin: 24px 0 12px;
+      padding: 20px 16px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+      overflow-x: auto;
+    }
+
+    .diagram-card svg {
+      display: block;
+      width: 100%;
+      min-width: 580px;
+      height: auto;
+    }
+
+    .diagram-caption {
+      margin: 10px 0 0;
+      font-size: 12.5px;
+      color: var(--muted);
+      text-align: center;
+    }
+
     .flow-steps {
       list-style: none;
       padding: 0;
@@ -813,6 +837,62 @@
         <span class="pill">Python 3 stdlib</span>
         <span class="pill">~/.gemini/config/</span>
       </div>
+
+      <figure class="diagram-card" aria-labelledby="flow-caption">
+        <svg viewBox="0 0 700 220" role="img" aria-label="Skill verification flow: read skill, hook checks SHA-256, valid hash passes silently, unsigned or modified triggers force_ask, /audit-skill runs read-only AI subagent, safe skills are signed with SHA-256.">
+          <defs>
+            <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 8 5 L 0 9 z" fill="var(--muted)"/>
+            </marker>
+            <marker id="arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 8 5 L 0 9 z" fill="var(--accent)"/>
+            </marker>
+            <marker id="arrow-warn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 8 5 L 0 9 z" fill="var(--warn)"/>
+            </marker>
+          </defs>
+
+          <!-- Node 1: Agent reads skill -->
+          <rect x="12" y="76" width="136" height="62" rx="8" fill="var(--surface-subtle)" stroke="var(--border)" stroke-width="1.2"/>
+          <text x="80" y="102" text-anchor="middle" fill="var(--text)" font-size="12.5" font-weight="600" font-family="var(--font-sans)" data-i18n="svgN1Title">Read skill file</text>
+          <text x="80" y="121" text-anchor="middle" fill="var(--muted)" font-size="11" font-family="var(--font-mono)">/skills/*</text>
+
+          <!-- Arrow 1 -> 2 -->
+          <line x1="148" y1="107" x2="180" y2="107" stroke="var(--muted)" stroke-width="1.4" marker-end="url(#arrow)"/>
+
+          <!-- Node 2: Hook check -->
+          <rect x="184" y="76" width="144" height="62" rx="8" fill="var(--surface-subtle)" stroke="var(--border)" stroke-width="1.2"/>
+          <text x="256" y="102" text-anchor="middle" fill="var(--text)" font-size="12.5" font-weight="600" font-family="var(--font-sans)" data-i18n="svgN2Title">Hook checks hash</text>
+          <text x="256" y="121" text-anchor="middle" fill="var(--muted)" font-size="11" font-family="var(--font-mono)">SHA-256</text>
+
+          <!-- Branch: Valid (top) -->
+          <path d="M 328 94 L 356 94 L 356 46 L 384 46" fill="none" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#arrow-accent)"/>
+          <rect x="388" y="18" width="150" height="56" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.2"/>
+          <text x="463" y="42" text-anchor="middle" fill="var(--accent)" font-size="12" font-weight="600" font-family="var(--font-sans)" data-i18n="svgValidTitle">Signed &amp; valid</text>
+          <text x="463" y="60" text-anchor="middle" fill="var(--text)" font-size="11" font-family="var(--font-sans)" data-i18n="svgValidSub">Runs silently</text>
+
+          <!-- Branch: Unsigned/Modified (bottom) -->
+          <path d="M 328 122 L 356 122 L 356 158 L 384 158" fill="none" stroke="var(--warn)" stroke-width="1.5" marker-end="url(#arrow-warn)"/>
+          <rect x="388" y="128" width="136" height="60" rx="8" fill="var(--warn-soft)" stroke="var(--warn)" stroke-width="1.2"/>
+          <text x="456" y="153" text-anchor="middle" fill="var(--warn)" font-size="12" font-weight="600" font-family="var(--font-sans)" data-i18n="svgNewTitle">New / modified</text>
+          <text x="456" y="172" text-anchor="middle" fill="var(--text)" font-size="11" font-family="var(--font-mono)">force_ask</text>
+
+          <!-- Arrow Unsigned -> Audit -->
+          <line x1="524" y1="158" x2="554" y2="158" stroke="var(--accent)" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+
+          <!-- Node 4: /audit-skill -->
+          <rect x="558" y="118" width="130" height="80" rx="8" fill="var(--surface-subtle)" stroke="var(--accent)" stroke-width="1.2"/>
+          <text x="623" y="143" text-anchor="middle" fill="var(--accent)" font-size="12" font-weight="600" font-family="var(--font-mono)">/audit-skill</text>
+          <text x="623" y="162" text-anchor="middle" fill="var(--text)" font-size="11" font-family="var(--font-sans)" data-i18n="svgAuditSub1">Read-only AI</text>
+          <text x="623" y="179" text-anchor="middle" fill="var(--muted)" font-size="10.5" font-family="var(--font-sans)" data-i18n="svgAuditSub2">SAFE → Sign hash</text>
+
+          <!-- Return loop from /audit-skill back up to Signed & valid -->
+          <path d="M 623 118 L 623 46 L 542 46" fill="none" stroke="var(--accent)" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#arrow-accent)"/>
+        </svg>
+        <figcaption class="diagram-caption" id="flow-caption" data-i18n="svgCaption">
+          Audit once per skill. Only re-audited if a file inside the skill changes.
+        </figcaption>
+      </figure>
 
       <section id="how-it-works">
         <h2 data-i18n="howTitle">How it works</h2>
@@ -1098,7 +1178,15 @@
         limitsTitle: 'Limitaciones actuales',
         limitsCallout: '<strong>Alcance del hook:</strong> Antigravity todavía no ofrece un evento nativo tipo <code>OnSkillLoad</code>. El hook escucha <code>read_file</code> y sale de inmediato cuando la ruta no contiene <code>/skills/</code>. Responder <code>force_ask</code> también permite que <code>/audit-skill</code> pueda leer un skill nuevo para revisarlo.',
         limitsNote: 'Las firmas guardadas en <code>approved_skills.json</code> son locales: prueban que el skill pasó tu propia auditoría y no cambió desde entonces, no una firma externa del autor.',
-        footerRepo: 'Ver repositorio en GitHub'
+        footerRepo: 'Ver repositorio en GitHub',
+        svgN1Title: 'Leer skill',
+        svgN2Title: 'Hook valida hash',
+        svgValidTitle: 'Firmado y válido',
+        svgValidSub: 'Pasa en silencio',
+        svgNewTitle: 'Nuevo / modificado',
+        svgAuditSub1: 'IA solo lectura',
+        svgAuditSub2: 'SAFE → Firmar hash',
+        svgCaption: 'Auditas cada skill una sola vez. Solo se re-audita si algún archivo cambia.'
       }
     };
 
