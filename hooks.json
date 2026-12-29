@@ -1,0 +1,16 @@
+{
+  "skill-signature-gate": {
+    "PreToolUse": [
+      {
+        "matcher": "read_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ~/.gemini/config/skills/audit-skill/scripts/skill_sign.py hook",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
